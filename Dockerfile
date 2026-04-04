@@ -1,12 +1,14 @@
-FROM node:18
+FROM node:18-slim
 
 WORKDIR /app
 
-COPY app/package.json .
+# Copy all files into /app
+COPY . .
+
+# Move files out of 'app' subfolder if they are there
+RUN if [ -d "app" ]; then cp -r app/* ./; fi
 
 RUN npm install
-
-COPY app/ .
 
 EXPOSE 3000
 
