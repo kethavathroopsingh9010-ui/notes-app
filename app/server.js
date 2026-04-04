@@ -2,9 +2,14 @@ const express = require("express");
 const app = express();
 const mongoose = require("./db");
 app.get("/", (req, res) => {
-  res.send("Notes App Running");
+  res.send(`
+    <h1>Notes App</h1>
+    <form method="POST" action="/add">
+      <input name="text" placeholder="Enter note" />
+      <button>Add</button>
+    </form>
+  `);
 });
-
 app.listen(3000, () => {
   console.log("Server running on port 3000");
 });
