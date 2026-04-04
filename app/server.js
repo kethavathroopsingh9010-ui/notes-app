@@ -1,6 +1,6 @@
 const express = require("express");
 const app = express();
-
+const mongoose = require("./db");
 app.get("/", (req, res) => {
   res.send("Notes App Running");
 });
