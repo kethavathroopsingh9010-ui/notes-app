@@ -26,3 +26,7 @@ app.post("/add", async (req, res) => {
   await Note.create({ text: req.body.text });
   res.redirect("/");
 });
+app.get("/delete/:id", async (req, res) => {
+  await Note.findByIdAndDelete(req.params.id);
+  res.redirect("/");
+});
