@@ -30,3 +30,6 @@ app.get("/delete/:id", async (req, res) => {
   await Note.findByIdAndDelete(req.params.id);
   res.redirect("/");
 });
+git add app/server.js
+git commit -m "Added edit functionality"
+git push
